@@ -1,0 +1,43 @@
+# 劳动合同 — 合规审查规则
+
+contract_type: 劳动合同
+rules:
+  - id: R005
+    description: "试用期不得超过法定上限"
+    source: "《劳动合同法》第19条"
+    effective_date: "2008-01-01"
+    invalid_date: ""
+    field: "probation_months"
+    operator: "probation_limit"
+    on_violation: "高风险"
+    ocr_behavior: "hard"
+
+  - id: R020
+    description: "劳动合同应具备工作内容和工作地点"
+    source: "《劳动合同法》第17条"
+    effective_date: "2008-01-01"
+    invalid_date: ""
+    field: "work_description"
+    operator: "exists"
+    on_violation: "致命"
+    on_missing: "缺失必备条款：工作内容"
+
+  - id: R021
+    description: "劳动合同应具备劳动报酬条款"
+    source: "《劳动合同法》第17条"
+    effective_date: "2008-01-01"
+    invalid_date: ""
+    field: "salary_clause"
+    operator: "exists"
+    on_violation: "致命"
+    on_missing: "缺失必备条款：劳动报酬"
+
+  - id: R022
+    description: "用人单位应依法为劳动者缴纳社会保险"
+    source: "《社会保险法》第58条"
+    effective_date: "2011-07-01"
+    invalid_date: ""
+    field: "social_insurance_clause"
+    operator: "exists"
+    on_violation: "高风险"
+    on_missing: "建议补充社会保险条款"

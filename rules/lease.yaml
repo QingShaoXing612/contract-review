@@ -1,0 +1,50 @@
+# 房屋租赁合同 — 合规审查规则
+# Section 7.2.1: 规则配置化，法律修订时更新此文件即可，无需改代码
+
+contract_type: 房屋租赁合同
+rules:
+  - id: R001
+    description: "租赁期限不得超过二十年"
+    source: "《民法典》第705条"
+    effective_date: "2021-01-01"
+    invalid_date: ""
+    field: "lease_term_months"
+    operator: "lte"
+    value: 240
+    value_unit: "月"
+    on_violation: "致命"
+    ocr_behavior: "soft"
+    check_clause_category: "期限与终止"
+
+  - id: R002
+    description: "定金不得超过主合同标的额百分之二十"
+    source: "《民法典》第586条"
+    effective_date: "2021-01-01"
+    invalid_date: ""
+    field: "deposit"
+    cross_ref_field: "total_amount"
+    operator: "ratio_lte"
+    value: 0.2
+    on_violation: "致命"
+    ocr_behavior: "soft"
+    check_clause_category: "付款与结算"
+
+  - id: R003
+    description: "租赁合同必须具备租赁物信息"
+    source: "《民法典》第703条、第704条"
+    effective_date: "2021-01-01"
+    invalid_date: ""
+    field: "leased_property_description"
+    operator: "exists"
+    on_violation: "致命"
+    on_missing: "缺失必备条款"
+
+  - id: R006
+    description: "出租人应履行维修义务（当事人另有约定除外）"
+    source: "《民法典》第712条"
+    effective_date: "2021-01-01"
+    invalid_date: ""
+    field: "maintenance_clause"
+    operator: "exists"
+    on_violation: "提示"
+    on_missing: "建议补充维修责任条款"

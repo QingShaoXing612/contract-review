@@ -1,0 +1,35 @@
+# 买卖合同 — 合规审查规则
+
+contract_type: 买卖合同
+rules:
+  - id: R002
+    description: "定金不得超过主合同标的额百分之二十"
+    source: "《民法典》第586条"
+    effective_date: "2021-01-01"
+    invalid_date: ""
+    field: "deposit"
+    cross_ref_field: "total_amount"
+    operator: "ratio_lte"
+    value: 0.2
+    on_violation: "致命"
+    ocr_behavior: "soft"
+
+  - id: R010
+    description: "买受人应在约定期限内检验标的物"
+    source: "《民法典》第620条"
+    effective_date: "2021-01-01"
+    invalid_date: ""
+    field: "inspection_period"
+    operator: "exists"
+    on_violation: "高风险"
+    on_missing: "建议补充检验期限条款"
+
+  - id: R011
+    description: "出卖人应保证标的物无权利瑕疵"
+    source: "《民法典》第612条"
+    effective_date: "2021-01-01"
+    invalid_date: ""
+    field: "warranty_clause"
+    operator: "exists"
+    on_violation: "高风险"
+    on_missing: "建议补充权利瑕疵担保条款"

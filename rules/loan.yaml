@@ -1,0 +1,23 @@
+# 借款合同 — 合规审查规则
+
+contract_type: 借款合同
+rules:
+  - id: R004
+    description: "禁止高利放贷，借款利率不得违反国家规定"
+    source: "《民法典》第680条"
+    effective_date: "2021-01-01"
+    invalid_date: ""
+    field: "interest_rate"
+    operator: "interest_limit"
+    on_violation: "致命"
+    ocr_behavior: "soft"
+
+  - id: R030
+    description: "借款合同应约定还款方式和期限"
+    source: "《民法典》第668条"
+    effective_date: "2021-01-01"
+    invalid_date: ""
+    field: "repayment_terms"
+    operator: "exists"
+    on_violation: "高风险"
+    on_missing: "缺失：还款方式和期限"

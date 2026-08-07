@@ -1,0 +1,25 @@
+# 服务合同 — 合规审查规则
+
+contract_type: 服务合同
+rules:
+  - id: R002
+    description: "定金不得超过主合同标的额百分之二十"
+    source: "《民法典》第586条"
+    effective_date: "2021-01-01"
+    invalid_date: ""
+    field: "deposit"
+    cross_ref_field: "total_amount"
+    operator: "ratio_lte"
+    value: 0.2
+    on_violation: "致命"
+    ocr_behavior: "soft"
+
+  - id: R040
+    description: "服务合同应明确服务内容和标准"
+    source: "《民法典》合同编"
+    effective_date: "2021-01-01"
+    invalid_date: ""
+    field: "service_scope"
+    operator: "exists"
+    on_violation: "高风险"
+    on_missing: "缺失：服务内容和验收标准"
