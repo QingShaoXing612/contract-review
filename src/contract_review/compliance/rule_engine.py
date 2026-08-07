@@ -127,7 +127,7 @@ def check_essential_clauses(
     if not contract_type:
         return []
 
-    # 通用必备条款（民法典第470条）
+    # 通用必备条款（民法典第470条——适用于买卖合同、租赁合同等民事合同）
     essential_keywords = {
         "当事人信息": ["甲方", "乙方", "当事人", "主体"],
         "标的": ["标的", "租赁物", "买卖标的", "服务内容", "项目"],
@@ -137,22 +137,30 @@ def check_essential_clauses(
         "争议解决": ["仲裁", "诉讼", "争议解决", "管辖"],
     }
 
-    # 合同类型特殊必备条款
+    # 合同类型特殊必备条款（覆盖/替换通用条款）
     type_specific: dict[str, dict[str, list[str]]] = {
         "房屋租赁合同": {
             "租赁物信息": ["租赁物", "房屋", "出租"],
             "租金": ["租金", "月租"],
         },
         "劳动合同": {
-            "工作内容": ["工作内容", "岗位", "从事"],
-            "劳动报酬": ["工资", "报酬", "薪酬"],
-            "社会保险": ["社保", "五险一金", "社会保险"],
+            "合同期限": ["合同期限", "劳动合同期限", "期限", "有效期"],
+            "工作内容": ["工作内容", "岗位", "从事", "职位", "职责", "工种", "部门"],
+            "工作地点": ["工作地点", "工作地址", "上班地点", "工作场所", "公司地址"],
+            "工作时间和休息休假": ["工作时间", "休息", "休假", "作息", "上下班", "考勤"],
+            "劳动报酬": ["工资", "报酬", "薪酬", "待遇", "薪资", "月薪", "年薪", "劳动报酬"],
+            "社会保险": ["社保", "五险一金", "社会保险", "保险", "公积金", "住房公积金"],
+            "劳动保护": ["劳动保护", "劳动条件", "职业危害", "安全", "职业病"],
         },
     }
 
-    all_keywords = dict(essential_keywords)
-    if contract_type in type_specific:
-        all_keywords.update(type_specific[contract_type])
+    # 劳动合同使用劳动合同法第17条的必备条款，不适用民法典470条的通用条款
+    if contract_type == "劳动合同":
+        all_keywords = type_specific.get("劳动合同", {})
+    else:
+        all_keywords = dict(essential_keywords)
+        if contract_type in type_specific:
+            all_keywords.update(type_specific[contract_type])
 
     findings: list[ReviewFinding] = []
     full_text = " ".join(c.text for c in clauses)
@@ -163,10 +171,10 @@ def check_essential_clauses(
                 clause_id="",
                 checkpoint=f"必备条款检查：{item_name}",
                 stance=Stance.NEUTRAL,
-                risk_level=RiskLevel.FATAL,
-                reason=f"合同可能缺少必备条款：{item_name}",
-                suggestion=f"建议补充 {item_name} 相关条款",
-                confidence=0.7,
+                risk_level=RiskLevel.WARNING,  # 提示而非致命——可能在其他文件中或引用主合同
+                reason=f"未检测到必备条款「{item_name}」的明确约定（可能在其他文件中或被主合同引用）",
+                suggestion=f"建议确认 {item_name} 是否已在主合同或附件中约定",
+                confidence=0.5,  # 降低置信度——不确定性高
                 need_human_review=True,
             ))
 

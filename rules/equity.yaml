@@ -1,0 +1,33 @@
+# 股权转让协议 — 合规审查规则
+
+contract_type: 股权转让协议
+rules:
+  - id: R060
+    description: "有限责任公司股权对外转让须经其他股东过半数同意"
+    source: "《公司法》第71条"
+    effective_date: "2024-07-01"
+    invalid_date: ""
+    field: "shareholder_approval"
+    operator: "exists"
+    on_violation: "致命"
+    on_missing: "缺失其他股东同意转让的条款，可能导致转让无效"
+
+  - id: R061
+    description: "其他股东在同等条件下享有优先购买权"
+    source: "《公司法》第71条"
+    effective_date: "2024-07-01"
+    invalid_date: ""
+    field: "preemptive_rights"
+    operator: "exists"
+    on_violation: "高风险"
+    on_missing: "建议明确其他股东优先购买权的行使方式和期限"
+
+  - id: R062
+    description: "股权转让完成后应及时办理工商变更登记"
+    source: "《公司法》第34条"
+    effective_date: "2024-07-01"
+    invalid_date: ""
+    field: "registration_clause"
+    operator: "exists"
+    on_violation: "高风险"
+    on_missing: "建议约定工商变更登记的时间、费用承担和违约责任"

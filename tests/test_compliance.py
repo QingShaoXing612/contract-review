@@ -103,11 +103,11 @@ class TestInterestRate:
         assert len(r004) == 0
 
     def test_rate_exceeds_limit_flags(self):
-        """利率 24% → FATAL。"""
+        """利率 24% → FATAL（R004 + R031 两条规则同时触发）。"""
         clauses = [_make_clause("1", "年利率为24%。")]
         findings = run_rules(clauses, contract_meta=ContractMeta(contract_type="借款合同"))
-        r004 = [f for f in findings if "利率" in f.checkpoint]
-        assert len(r004) == 1
+        rate_rules = [f for f in findings if "利率" in f.checkpoint]
+        assert len(rate_rules) == 2  # R004 高利贷 + R031 逾期利率
 
 
 # ═══════════════════════════════════════════════════════════════════════════════

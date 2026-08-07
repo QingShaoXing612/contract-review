@@ -1,0 +1,33 @@
+# 担保合同 — 合规审查规则
+
+contract_type: 担保合同
+rules:
+  - id: R070
+    description: "保证方式约定不明时按一般保证处理"
+    source: "《民法典》第686条"
+    effective_date: "2021-01-01"
+    invalid_date: ""
+    field: "guarantee_type"
+    operator: "exists"
+    on_violation: "高风险"
+    on_missing: "未明确约定保证方式，依法推定为一般保证。如需连带保证请明示"
+
+  - id: R071
+    description: "保证期间不得早于主债务履行期限或与之同时届满"
+    source: "《民法典》第692条"
+    effective_date: "2021-01-01"
+    invalid_date: ""
+    field: "guarantee_period"
+    operator: "exists"
+    on_violation: "致命"
+    on_missing: "未约定保证期间，依法推定为主债务履行期届满之日起六个月"
+
+  - id: R072
+    description: "保证合同须以书面形式订立"
+    source: "《民法典》第685条"
+    effective_date: "2021-01-01"
+    invalid_date: ""
+    field: "written_form"
+    operator: "exists"
+    on_violation: "致命"
+    on_missing: "保证合同应采用书面形式，口头保证无法有效成立"

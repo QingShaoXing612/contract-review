@@ -21,3 +21,33 @@ rules:
     operator: "exists"
     on_violation: "高风险"
     on_missing: "缺失：还款方式和期限"
+
+  - id: R031
+    description: "逾期利率不得超过合同成立时LPR四倍"
+    source: "《民间借贷司法解释》第28条、第29条"
+    effective_date: "2020-08-20"
+    invalid_date: ""
+    field: "overdue_interest_rate"
+    operator: "interest_limit"
+    on_violation: "致命"
+    ocr_behavior: "hard"
+
+  - id: R032
+    description: "利息不得预先在本金中扣除（禁止砍头息）"
+    source: "《民法典》第670条"
+    effective_date: "2021-01-01"
+    invalid_date: ""
+    field: "prepaid_interest"
+    operator: "exists"
+    on_violation: "致命"
+    on_missing: "合同未提及利息扣除方式，建议明确利息不得预先扣除"
+
+  - id: R033
+    description: "逾期罚息与违约金总和不得超过LPR四倍"
+    source: "《民间借贷司法解释》第29条"
+    effective_date: "2020-08-20"
+    invalid_date: ""
+    field: "combined_penalty_clause"
+    operator: "exists"
+    on_violation: "高风险"
+    on_missing: "建议明确逾期罚息和违约金的上限"

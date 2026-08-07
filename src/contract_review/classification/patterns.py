@@ -56,6 +56,12 @@ CONTRACT_TYPE_PATTERNS: list[ContractTypePattern] = [
         body_keywords=["服务", "外包", "咨询", "服务费", "服务标准", "SLA"],
     ),
     ContractTypePattern(
+        type_name="承揽合同",
+        aliases=["加工合同", "定作合同", "加工承揽"],
+        title_keywords=["承揽合同", "加工合同", "定作合同", "加工承揽"],
+        body_keywords=["承揽", "定作", "加工", "承揽方", "定作方"],
+    ),
+    ContractTypePattern(
         type_name="技术开发合同",
         aliases=["软件开发合同", "委托开发合同", "技术委托"],
         title_keywords=["技术开发", "软件开发", "委托开发"],
@@ -134,6 +140,7 @@ PARTY_PATTERN = re.compile(
 _ROLE_NAMES = (
     r"(?:转让方|受让方|卖方|买方|买受人|出卖人|"
     r"出租方|出租人|承租方|承租人|"
+    r"承揽方|定作方|"
     r"委托方|受托方|"
     r"发包方|发包人|承包方|承包人|"
     r"贷款人|借款人|"

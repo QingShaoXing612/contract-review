@@ -1,0 +1,43 @@
+# 建设工程合同 — 合规审查规则
+
+contract_type: 建设工程合同
+rules:
+  - id: R050
+    description: "发包人不得将工程支解发包，承包人不得转包或违法分包"
+    source: "《民法典》第791条、第806条"
+    effective_date: "2021-01-01"
+    invalid_date: ""
+    field: "subcontracting_clause"
+    operator: "exists"
+    on_violation: "致命"
+    on_missing: "建议明确分包范围和承包人资质要求"
+
+  - id: R051
+    description: "建设工程竣工须经验收合格方可交付使用"
+    source: "《民法典》第799条"
+    effective_date: "2021-01-01"
+    invalid_date: ""
+    field: "acceptance_clause"
+    operator: "exists"
+    on_violation: "致命"
+    on_missing: "缺失竣工验收条款"
+
+  - id: R052
+    description: "发包人未按约支付价款，承包人享有工程价款优先受偿权"
+    source: "《民法典》第807条"
+    effective_date: "2021-01-01"
+    invalid_date: ""
+    field: "payment_priority"
+    operator: "exists"
+    on_violation: "高风险"
+    on_missing: "建议明确承包人享有建设工程价款优先受偿权"
+
+  - id: R053
+    description: "建设工程合同应包含质保条款"
+    source: "《民法典》第801条"
+    effective_date: "2021-01-01"
+    invalid_date: ""
+    field: "warranty_clause"
+    operator: "exists"
+    on_violation: "高风险"
+    on_missing: "建议补充质量保证期限和范围"

@@ -16,6 +16,73 @@ from __future__ import annotations
 from .models import KnowledgeEntry
 
 # ═══════════════════════════════════════════════════════════════════════════════
+# 民法典 · 总则编 — 法律行为/代理/时效（合同效力基础）
+# ═══════════════════════════════════════════════════════════════════════════════
+
+CIVIL_CODE_GENERAL_PRINCIPLES: list[KnowledgeEntry] = [
+    KnowledgeEntry(
+        id="CC143", text="具备下列条件的民事法律行为有效：（一）行为人具有相应的民事行为能力；（二）意思表示真实；（三）不违反法律、行政法规的强制性规定，不违背公序良俗。",
+        source="民法典", article_no="第143条", knowledge_type="law", contract_type="通用",
+        effective_date="2021-01-01",
+    ),
+    KnowledgeEntry(
+        id="CC146", text="行为人与相对人以虚假的意思表示实施的民事法律行为无效。以虚假的意思表示隐藏的民事法律行为的效力，依照有关法律规定处理。",
+        source="民法典", article_no="第146条", knowledge_type="law", contract_type="通用",
+        effective_date="2021-01-01",
+    ),
+    KnowledgeEntry(
+        id="CC147", text="基于重大误解实施的民事法律行为，行为人有权请求人民法院或者仲裁机构予以撤销。",
+        source="民法典", article_no="第147条", knowledge_type="law", contract_type="通用",
+        effective_date="2021-01-01",
+    ),
+    KnowledgeEntry(
+        id="CC148", text="一方以欺诈手段，使对方在违背真实意思的情况下实施的民事法律行为，受欺诈方有权请求人民法院或者仲裁机构予以撤销。",
+        source="民法典", article_no="第148条", knowledge_type="law", contract_type="通用",
+        effective_date="2021-01-01",
+    ),
+    KnowledgeEntry(
+        id="CC150", text="一方或者第三人以胁迫手段，使对方在违背真实意思的情况下实施的民事法律行为，受胁迫方有权请求人民法院或者仲裁机构予以撤销。",
+        source="民法典", article_no="第150条", knowledge_type="law", contract_type="通用",
+        effective_date="2021-01-01",
+    ),
+    KnowledgeEntry(
+        id="CC151", text="一方利用对方处于危困状态、缺乏判断能力等情形，致使民事法律行为成立时显失公平的，受损害方有权请求人民法院或者仲裁机构予以撤销。",
+        source="民法典", article_no="第151条", knowledge_type="law", contract_type="通用",
+        effective_date="2021-01-01",
+    ),
+    KnowledgeEntry(
+        id="CC153", text="违反法律、行政法规的强制性规定的民事法律行为无效。但是，该强制性规定不导致该民事法律行为无效的除外。违背公序良俗的民事法律行为无效。",
+        source="民法典", article_no="第153条", knowledge_type="law", contract_type="通用",
+        effective_date="2021-01-01",
+    ),
+    KnowledgeEntry(
+        id="CC154", text="行为人与相对人恶意串通，损害他人合法权益的民事法律行为无效。",
+        source="民法典", article_no="第154条", knowledge_type="law", contract_type="通用",
+        effective_date="2021-01-01",
+    ),
+    KnowledgeEntry(
+        id="CC163", text="代理包括委托代理和法定代理。委托代理人按照被代理人的委托行使代理权。法定代理人依照法律的规定行使代理权。",
+        source="民法典", article_no="第163条", knowledge_type="law", contract_type="通用",
+        effective_date="2021-01-01",
+    ),
+    KnowledgeEntry(
+        id="CC171", text="行为人没有代理权、超越代理权或者代理权终止后，仍然实施代理行为，未经被代理人追认的，对被代理人不发生效力。相对人可以催告被代理人自收到通知之日起三十日内予以追认。被代理人未作表示的，视为拒绝追认。",
+        source="民法典", article_no="第171条", knowledge_type="law", contract_type="通用",
+        effective_date="2021-01-01",
+    ),
+    KnowledgeEntry(
+        id="CC172", text="行为人没有代理权、超越代理权或者代理权终止后，仍然实施代理行为，相对人有理由相信行为人有代理权的，代理行为有效。",
+        source="民法典", article_no="第172条", knowledge_type="law", contract_type="通用",
+        effective_date="2021-01-01",
+    ),
+    KnowledgeEntry(
+        id="CC188", text="向人民法院请求保护民事权利的诉讼时效期间为三年。法律另有规定的，依照其规定。诉讼时效期间自权利人知道或者应当知道权利受到损害以及义务人之日起计算。法律另有规定的，依照其规定。但是，自权利受到损害之日起超过二十年的，人民法院不予保护。",
+        source="民法典", article_no="第188条", knowledge_type="law", contract_type="通用",
+        effective_date="2021-01-01",
+    ),
+]
+
+# ═══════════════════════════════════════════════════════════════════════════════
 # 民法典 · 合同编 · 第一分编 通则
 # ═══════════════════════════════════════════════════════════════════════════════
 
@@ -286,6 +353,11 @@ CIVIL_CODE_SALES: list[KnowledgeEntry] = [
         source="民法典", article_no="第626条", knowledge_type="law", contract_type="买卖交易类",
         effective_date="2021-01-01",
     ),
+    KnowledgeEntry(
+        id="CC641", text="当事人可以在买卖合同中约定买受人未履行支付价款或者其他义务的，标的物的所有权属于出卖人。出卖人对标的物保留的所有权，未经登记，不得对抗善意第三人。",
+        source="民法典", article_no="第641条", knowledge_type="law", contract_type="买卖交易类",
+        effective_date="2021-01-01",
+    ),
 ]
 
 # ═══════════════════════════════════════════════════════════════════════════════
@@ -450,6 +522,11 @@ CIVIL_CODE_SERVICE: list[KnowledgeEntry] = [
         effective_date="2021-01-01",
     ),
     KnowledgeEntry(
+        id="CC780", text="承揽人完成工作的，应当向定作人交付工作成果，并提交必要的技术资料和有关质量证明。定作人应当验收该工作成果。",
+        source="民法典", article_no="第780条", knowledge_type="law", contract_type="服务类",
+        effective_date="2021-01-01",
+    ),
+    KnowledgeEntry(
         id="CC787", text="定作人在承揽人完成工作前可以随时解除合同，造成承揽人损失的，应当赔偿损失。",
         source="民法典", article_no="第787条", knowledge_type="law", contract_type="服务类",
         effective_date="2021-01-01",
@@ -474,6 +551,11 @@ LABOR_CONTRACT_LAW: list[KnowledgeEntry] = [
     KnowledgeEntry(
         id="LCL7", text="用人单位自用工之日起即与劳动者建立劳动关系。用人单位应当建立职工名册备查。",
         source="劳动合同法", article_no="第7条", knowledge_type="law", contract_type="劳动人事类",
+        effective_date="2008-01-01",
+    ),
+    KnowledgeEntry(
+        id="LCL4", text="用人单位应当依法建立和完善劳动规章制度，保障劳动者享有劳动权利、履行劳动义务。用人单位在制定、修改或者决定有关劳动报酬、工作时间、休息休假、劳动安全卫生、保险福利、职工培训、劳动纪律以及劳动定额管理等直接涉及劳动者切身利益的规章制度或者重大事项时，应当经职工代表大会或者全体职工讨论，提出方案和意见，与工会或者职工代表平等协商确定。在规章制度和重大事项决定实施过程中，工会或者职工认为不适当的，有权向用人单位提出，通过协商予以修改完善。用人单位应当将直接涉及劳动者切身利益的规章制度和重大事项决定公示，或者告知劳动者。",
+        source="劳动合同法", article_no="第4条", knowledge_type="law", contract_type="劳动人事类",
         effective_date="2008-01-01",
     ),
     KnowledgeEntry(
@@ -561,6 +643,58 @@ LABOR_CONTRACT_LAW: list[KnowledgeEntry] = [
         source="劳动合同法", article_no="第87条", knowledge_type="law", contract_type="劳动人事类",
         effective_date="2008-01-01",
     ),
+    KnowledgeEntry(
+        id="LCL17", text="劳动合同应当具备以下条款：（一）用人单位的名称、住所和法定代表人或者主要负责人；（二）劳动者的姓名、住址和居民身份证或者其他有效身份证件号码；（三）劳动合同期限；（四）工作内容和工作地点；（五）工作时间和休息休假；（六）劳动报酬；（七）社会保险；（八）劳动保护、劳动条件和职业危害防护；（九）法律、法规规定应当纳入劳动合同的其他事项。劳动合同除前款规定的必备条款外，用人单位与劳动者可以约定试用期、培训、保守秘密、补充保险和福利待遇等其他事项。",
+        source="劳动合同法", article_no="第17条", knowledge_type="law", contract_type="劳动人事类",
+        effective_date="2008-01-01",
+    ),
+    KnowledgeEntry(
+        id="LCL21", text="在试用期中，除劳动者有本法第三十九条和第四十条第一项、第二项规定的情形外，用人单位不得解除劳动合同。用人单位在试用期解除劳动合同的，应当向劳动者说明理由。",
+        source="劳动合同法", article_no="第21条", knowledge_type="law", contract_type="劳动人事类",
+        effective_date="2008-01-01",
+    ),
+    KnowledgeEntry(
+        id="LCL35", text="用人单位与劳动者协商一致，可以变更劳动合同约定的内容。变更劳动合同，应当采用书面形式。变更后的劳动合同文本由用人单位和劳动者各执一份。",
+        source="劳动合同法", article_no="第35条", knowledge_type="law", contract_type="劳动人事类",
+        effective_date="2008-01-01",
+    ),
+    KnowledgeEntry(
+        id="LCL36", text="用人单位与劳动者协商一致，可以解除劳动合同。",
+        source="劳动合同法", article_no="第36条", knowledge_type="law", contract_type="劳动人事类",
+        effective_date="2008-01-01",
+    ),
+    KnowledgeEntry(
+        id="LCL48", text="用人单位违反本法规定解除或者终止劳动合同，劳动者要求继续履行劳动合同的，用人单位应当继续履行；劳动者不要求继续履行劳动合同或者劳动合同已经不能继续履行的，用人单位应当依照本法第八十七条规定支付赔偿金。",
+        source="劳动合同法", article_no="第48条", knowledge_type="law", contract_type="劳动人事类",
+        effective_date="2008-01-01",
+    ),
+    KnowledgeEntry(
+        id="LCL50", text="用人单位应当在解除或者终止劳动合同时出具解除或者终止劳动合同的证明，并在十五日内为劳动者办理档案和社会保险关系转移手续。劳动者应当按照双方约定，办理工作交接。用人单位依照本法有关规定应当向劳动者支付经济补偿的，在办结工作交接时支付。用人单位对已经解除或者终止的劳动合同的文本，至少保存二年备查。",
+        source="劳动合同法", article_no="第50条", knowledge_type="law", contract_type="劳动人事类",
+        effective_date="2008-01-01",
+    ),
+    KnowledgeEntry(
+        id="LCL90", text="劳动者违反本法规定解除劳动合同，或者违反劳动合同中约定的保密义务或者竞业限制，给用人单位造成损失的，应当承担赔偿责任。",
+        source="劳动合同法", article_no="第90条", knowledge_type="law", contract_type="劳动人事类",
+        effective_date="2008-01-01",
+    ),
+]
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# 劳动法 / 社会保险法
+# ═══════════════════════════════════════════════════════════════════════════════
+
+LABOR_LAW_SUPPLEMENT: list[KnowledgeEntry] = [
+    KnowledgeEntry(
+        id="LL72", text="用人单位和劳动者必须依法参加社会保险，缴纳社会保险费。",
+        source="劳动法", article_no="第72条", knowledge_type="law", contract_type="劳动人事类",
+        effective_date="1995-01-01",
+    ),
+    KnowledgeEntry(
+        id="SIL58", text="用人单位应当自用工之日起三十日内为其职工向社会保险经办机构申请办理社会保险登记。未办理社会保险登记的，由社会保险经办机构核定其应当缴纳的社会保险费。自愿参加社会保险的无雇工的个体工商户、未在用人单位参加社会保险的非全日制从业人员以及其他灵活就业人员，应当向社会保险经办机构申请办理社会保险登记。国家建立全国统一的个人社会保障号码。个人社会保障号码为公民身份号码。",
+        source="社会保险法", article_no="第58条", knowledge_type="law", contract_type="劳动人事类",
+        effective_date="2011-07-01",
+    ),
 ]
 
 # ═══════════════════════════════════════════════════════════════════════════════
@@ -581,17 +715,161 @@ GUARANTEE_INTERPRETATION: list[KnowledgeEntry] = [
 ]
 
 # ═══════════════════════════════════════════════════════════════════════════════
+# 民法典 · 合同编 · 建设工程合同
+# ═══════════════════════════════════════════════════════════════════════════════
+
+CIVIL_CODE_CONSTRUCTION: list[KnowledgeEntry] = [
+    KnowledgeEntry(
+        id="CC788", text="建设工程合同是承包人进行工程建设，发包人支付价款的合同。建设工程合同包括工程勘察、设计、施工合同。",
+        source="民法典", article_no="第788条", knowledge_type="law", contract_type="服务类",
+        effective_date="2021-01-01",
+    ),
+    KnowledgeEntry(
+        id="CC791", text="发包人可以与总承包人订立建设工程合同，也可以分别与勘察人、设计人、施工人订立勘察、设计、施工承包合同。发包人不得将应当由一个承包人完成的建设工程支解成若干部分发包给数个承包人。",
+        source="民法典", article_no="第791条", knowledge_type="law", contract_type="服务类",
+        effective_date="2021-01-01",
+    ),
+    KnowledgeEntry(
+        id="CC793", text="建设工程施工合同无效，但是建设工程经验收合格的，可以参照合同关于工程价款的约定折价补偿承包人。",
+        source="民法典", article_no="第793条", knowledge_type="law", contract_type="服务类",
+        effective_date="2021-01-01",
+    ),
+    KnowledgeEntry(
+        id="CC796", text="建设工程实行监理的，发包人应当与监理人采用书面形式订立委托监理合同。发包人与监理人的权利和义务以及法律责任，应当依照本编委托合同以及其他有关法律、行政法规的规定。",
+        source="民法典", article_no="第796条", knowledge_type="law", contract_type="服务类",
+        effective_date="2021-01-01",
+    ),
+    KnowledgeEntry(
+        id="CC799", text="建设工程竣工后，发包人应当根据施工图纸及说明书、国家颁发的施工验收规范和质量检验标准及时进行验收。验收合格的，发包人应当按照约定支付价款，并接收该建设工程。",
+        source="民法典", article_no="第799条", knowledge_type="law", contract_type="服务类",
+        effective_date="2021-01-01",
+    ),
+    KnowledgeEntry(
+        id="CC801", text="因施工人的原因致使建设工程质量不符合约定的，发包人有权请求施工人在合理期限内无偿修理或者返工、改建。经过修理或者返工、改建后，造成逾期交付的，施工人应当承担违约责任。",
+        source="民法典", article_no="第801条", knowledge_type="law", contract_type="服务类",
+        effective_date="2021-01-01",
+    ),
+    KnowledgeEntry(
+        id="CC803", text="发包人未按照约定的时间和要求提供原材料、设备、场地、资金、技术资料的，承包人可以顺延工程日期，并有权请求赔偿停工、窝工等损失。",
+        source="民法典", article_no="第803条", knowledge_type="law", contract_type="服务类",
+        effective_date="2021-01-01",
+    ),
+    KnowledgeEntry(
+        id="CC806", text="承包人将建设工程转包、违法分包的，发包人可以解除合同。发包人提供的主要建筑材料、建筑构配件和设备不符合强制性标准或者不履行协助义务，致使承包人无法施工，经催告后在合理期限内仍未履行相应义务的，承包人可以解除合同。",
+        source="民法典", article_no="第806条", knowledge_type="law", contract_type="服务类",
+        effective_date="2021-01-01",
+    ),
+    KnowledgeEntry(
+        id="CC807", text="发包人未按照约定支付价款的，承包人可以催告发包人在合理期限内支付价款。发包人逾期不支付的，除根据建设工程的性质不宜折价、拍卖外，承包人可以与发包人协议将该工程折价，也可以请求人民法院将该工程依法拍卖。建设工程的价款就该工程折价或者拍卖的价款优先受偿。",
+        source="民法典", article_no="第807条", knowledge_type="law", contract_type="服务类",
+        effective_date="2021-01-01",
+    ),
+]
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# 公司法 · 股权转让与公司治理
+# ═══════════════════════════════════════════════════════════════════════════════
+
+COMPANY_LAW: list[KnowledgeEntry] = [
+    KnowledgeEntry(
+        id="CL71", text="有限责任公司的股东之间可以相互转让其全部或者部分股权。股东向股东以外的人转让股权的，应当经其他股东过半数同意。股东应就其股权转让事项书面通知其他股东征求同意，其他股东自接到书面通知之日起满三十日未答复的，视为同意转让。其他股东半数以上不同意转让的，不同意的股东应当购买该转让的股权；不购买的，视为同意转让。",
+        source="公司法", article_no="第71条", knowledge_type="law", contract_type="股权投资类",
+        effective_date="2024-07-01",
+    ),
+    KnowledgeEntry(
+        id="CL72", text="人民法院依照法律规定的强制执行程序转让股东的股权时，应当通知公司及全体股东，其他股东在同等条件下有优先购买权。其他股东自人民法院通知之日起满二十日不行使优先购买权的，视为放弃优先购买权。",
+        source="公司法", article_no="第72条", knowledge_type="law", contract_type="股权投资类",
+        effective_date="2024-07-01",
+    ),
+    KnowledgeEntry(
+        id="CL84", text="股东可以用货币出资，也可以用实物、知识产权、土地使用权、股权、债权等可以用货币估价并可以依法转让的非货币财产作价出资；但是，法律、行政法规规定不得作为出资的财产除外。对作为出资的非货币财产应当评估作价，核实财产，不得高估或者低估作价。",
+        source="公司法", article_no="第48条", knowledge_type="law", contract_type="股权投资类",
+        effective_date="2024-07-01",
+    ),
+    KnowledgeEntry(
+        id="CL25", text="公司股东会、董事会的决议内容违反法律、行政法规的无效。股东会、董事会的会议召集程序、表决方式违反法律、行政法规或者公司章程，或者决议内容违反公司章程的，股东自决议作出之日起六十日内，可以请求人民法院撤销。",
+        source="公司法", article_no="第25条", knowledge_type="law", contract_type="商业合作类",
+        effective_date="2024-07-01",
+    ),
+    KnowledgeEntry(
+        id="CL23", text="公司股东滥用公司法人独立地位和股东有限责任，逃避债务，严重损害公司债权人利益的，应当对公司债务承担连带责任。股东利用其控制的两个以上公司实施前款规定行为的，各公司应当对任一公司的债务承担连带责任。",
+        source="公司法", article_no="第23条", knowledge_type="law", contract_type="商业合作类",
+        effective_date="2024-07-01",
+    ),
+    KnowledgeEntry(
+        id="CL59", text="股东会行使下列职权：（一）选举和更换董事、监事，决定有关董事、监事的报酬事项；（二）审议批准董事会的报告；（三）审议批准监事会的报告；（四）审议批准公司的利润分配方案和弥补亏损方案；（五）对公司增加或者减少注册资本作出决议；（六）对发行公司债券作出决议；（七）对公司合并、分立、解散、清算或者变更公司形式作出决议；（八）修改公司章程。",
+        source="公司法", article_no="第59条", knowledge_type="law", contract_type="商业合作类",
+        effective_date="2024-07-01",
+    ),
+]
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# 民间借贷司法解释（2020修正）
+# ═══════════════════════════════════════════════════════════════════════════════
+
+PRIVATE_LENDING_INTERPRETATION: list[KnowledgeEntry] = [
+    KnowledgeEntry(
+        id="PL25", text="出借人请求借款人按照合同约定利率支付利息的，人民法院应予支持，但是双方约定的利率超过合同成立时一年期贷款市场报价利率四倍的除外。前款所称'一年期贷款市场报价利率'，是指中国人民银行授权全国银行间同业拆借中心自2019年8月20日起每月发布的一年期贷款市场报价利率。",
+        source="民间借贷司法解释", article_no="第25条", knowledge_type="law", contract_type="借贷担保类",
+        effective_date="2020-08-20",
+    ),
+    KnowledgeEntry(
+        id="PL24", text="借贷双方没有约定利息，出借人主张支付利息的，人民法院不予支持。自然人之间借贷对利息约定不明，出借人主张支付利息的，人民法院不予支持。除自然人之间借贷的外，借贷双方对借贷利息约定不明，出借人主张利息的，人民法院应当结合民间借贷合同的内容，并根据当地或者当事人的交易方式、交易习惯、市场报价利率等因素确定利息。",
+        source="民间借贷司法解释", article_no="第24条", knowledge_type="law", contract_type="借贷担保类",
+        effective_date="2020-08-20",
+    ),
+    KnowledgeEntry(
+        id="PL28", text="借贷双方对逾期利率有约定的，从其约定，但是以不超过合同成立时一年期贷款市场报价利率四倍为限。未约定逾期利率或者约定不明的，人民法院可以区分不同情况处理：（一）既未约定借期内利率，也未约定逾期利率，出借人主张借款人自逾期还款之日起承担逾期还款违约责任的，人民法院应予支持；（二）约定了借期内利率但是未约定逾期利率，出借人主张借款人自逾期还款之日起按照借期内利率支付资金占用期间利息的，人民法院应予支持。",
+        source="民间借贷司法解释", article_no="第28条", knowledge_type="law", contract_type="借贷担保类",
+        effective_date="2020-08-20",
+    ),
+    KnowledgeEntry(
+        id="PL29", text="出借人与借款人既约定了逾期利率，又约定了违约金或者其他费用，出借人可以选择主张逾期利息、违约金或者其他费用，也可以一并主张，但是总计超过合同成立时一年期贷款市场报价利率四倍的部分，人民法院不予支持。",
+        source="民间借贷司法解释", article_no="第29条", knowledge_type="law", contract_type="借贷担保类",
+        effective_date="2020-08-20",
+    ),
+]
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# 买卖合同司法解释
+# ═══════════════════════════════════════════════════════════════════════════════
+
+SALES_INTERPRETATION: list[KnowledgeEntry] = [
+    KnowledgeEntry(
+        id="SI12", text="买受人在检验期限内、买受人未在合理期间内或者自收到标的物之日起二年内向出卖人提出数量或者质量异议的，视为标的物的数量或者质量符合约定。当事人对检验期间未作约定，买受人签收的送货单、确认单等载明标的物数量、型号、规格的，推定买受人已经对数量和外观瑕疵进行检验，但是有相反证据足以推翻的除外。",
+        source="买卖合同司法解释", article_no="第12条", knowledge_type="law", contract_type="买卖交易类",
+        effective_date="2021-01-01",
+    ),
+    KnowledgeEntry(
+        id="SI17", text="出卖人没有履行或者不当履行从给付义务，致使买受人不能实现合同目的，买受人主张解除合同的，人民法院应当根据民法典第五百六十三条第一款第四项的规定，予以支持。",
+        source="买卖合同司法解释", article_no="第17条", knowledge_type="law", contract_type="买卖交易类",
+        effective_date="2021-01-01",
+    ),
+    KnowledgeEntry(
+        id="SI20", text="合同约定的检验期限过短，根据标的物的性质和交易习惯，买受人在检验期限内难以完成全面检验的，该期限仅为买受人对标的物的外观瑕疵提出异议的期限。约定的检验期限或者质量保证期短于法律、行政法规规定期限的，应当以法律、行政法规规定的期限为准。",
+        source="买卖合同司法解释", article_no="第20条", knowledge_type="law", contract_type="买卖交易类",
+        effective_date="2021-01-01",
+    ),
+]
+
+# ═══════════════════════════════════════════════════════════════════════════════
 # 汇总
 # ═══════════════════════════════════════════════════════════════════════════════
 
 ALL_SEED_ENTRIES: list[KnowledgeEntry] = (
-    CIVIL_CODE_GENERAL
+    CIVIL_CODE_GENERAL_PRINCIPLES
+    + CIVIL_CODE_GENERAL
     + CIVIL_CODE_SALES
     + CIVIL_CODE_LEASE
     + CIVIL_CODE_LOAN
     + CIVIL_CODE_GUARANTEE
+    + CIVIL_CODE_CONSTRUCTION
     + CIVIL_CODE_SERVICE
+    + COMPANY_LAW
     + LABOR_CONTRACT_LAW
+    + LABOR_LAW_SUPPLEMENT
+    + PRIVATE_LENDING_INTERPRETATION
+    + SALES_INTERPRETATION
     + GUARANTEE_INTERPRETATION
 )
 

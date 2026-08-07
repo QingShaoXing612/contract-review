@@ -1,0 +1,43 @@
+# 承揽合同 — 合规审查规则
+
+contract_type: 承揽合同
+rules:
+  - id: R040
+    description: "定作人有权随时解除合同，但需赔偿承揽人损失"
+    source: "《民法典》第787条"
+    effective_date: "2021-01-01"
+    invalid_date: ""
+    field: "termination_rights"
+    operator: "exists"
+    on_violation: "提示"
+    on_missing: "建议明确约定解除权的行使方式和赔偿标准"
+
+  - id: R041
+    description: "承揽人交付工作成果须经定作人验收"
+    source: "《民法典》第780条"
+    effective_date: "2021-01-01"
+    invalid_date: ""
+    field: "acceptance_clause"
+    operator: "exists"
+    on_violation: "高风险"
+    on_missing: "缺失验收条款，建议补充验收标准、期限及不合格处理"
+
+  - id: R042
+    description: "定作人提供图纸或技术要求的，应明确交付时间和验收标准"
+    source: "《民法典》第773条"
+    effective_date: "2021-01-01"
+    invalid_date: ""
+    field: "technical_requirements"
+    operator: "exists"
+    on_violation: "提示"
+    on_missing: "建议补充技术要求、图纸交付时间和变更流程"
+
+  - id: R043
+    description: "承揽人可将辅助工作交由第三人完成，但需对第三人工作成果负责"
+    source: "《民法典》第773条"
+    effective_date: "2021-01-01"
+    invalid_date: ""
+    field: "subcontracting_clause"
+    operator: "exists"
+    on_violation: "提示"
+    on_missing: "建议明确是否允许分包，以及分包的责任承担方式"

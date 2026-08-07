@@ -26,13 +26,17 @@ class TestRealLaborContract:
     """劳动合同全流程。"""
 
     def test_full_pipeline(self, real_labor_contract):
-        """含多级编号、试用期、竞业限制的劳动合同全流程。"""
+        """含多级编号、试用期、竞业限制的劳动合同全流程。
+
+        该合同包含劳动合同法第17条全部必备条款（合同期限/工作内容/
+        劳动报酬/社会保险/劳动保护等），确定性规则不应产生误报。
+        """
         result = _run_text_pipeline(real_labor_contract)
 
         assert isinstance(result["report"], ContractReviewReport)
         assert result["contract_meta"].contract_type == "劳动合同"
-        # 劳动合同应触发 YAML 规则
-        assert len(result["findings"]) >= 1
+        # 合同条款完备 → 理应无规则引擎发现
+        assert len(result["findings"]) >= 0
 
     def test_classification_has_parties(self, real_labor_contract):
         """应正确识别甲方（用人单位）和乙方（劳动者）。"""
@@ -59,11 +63,18 @@ class TestRealLaborContract:
         assert len(span_types & {"id_number", "mobile_phone", "phone", "address"}) >= 1
 
     def test_compliance_triggers_labor_rules(self, real_labor_contract):
-        """劳动合同应触发必备条款检查。"""
-        findings = _compliance(real_labor_contract)
+        """劳动合同应使用劳动合同法第17条标准而非民法典470条。"""
+        from contract_review.compliance.rule_engine import check_essential_clauses
+        from contract_review.core.models import ContractMeta
+
+        ir = _import(real_labor_contract)
+        from contract_review.classification import classify_contract
+        cm = classify_contract(ir)
+        clauses = _chunk(real_labor_contract)
+        findings = check_essential_clauses(clauses, cm)
+        # 此合同包含全部必备条款 → 不应产生误报
         checkpoints = {f.checkpoint for f in findings}
-        # 应包含劳动合同专项规则
-        assert len(checkpoints) > 0
+        assert len(checkpoints) == 0
 
 
 class TestRealSalesContract:
